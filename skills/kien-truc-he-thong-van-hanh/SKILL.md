@@ -3,6 +3,9 @@ name: "kien-truc-he-thong-van-hanh"
 description: "Năng lực kiến trúc sư hệ thống quản trị vận hành và chuyển đổi số cho doanh nghiệp sản xuất, thương mại, dịch vụ. Dùng BẤT CỨ KHI NÀO Sao nhắc tới chuyển đổi số, số hóa quy trình, hệ thống quản trị, hub quản trị, CRM, ERP, MiniCRM, ZaloCRM, automation, bot Zalo hoặc Telegram, hạ tầng dữ liệu, đo hành vi người dùng, dashboard, báo cáo tự động, chỉ số từng vị trí, đấu nối hệ thống, Cloudflare, n8n, Lark, PWA, AI trong vận hành, chọn model AI, API AI miễn phí, AI Gateway, quản trị rủi ro, quá lượt AI, quy trình bị đứng, Hub giám sát, cảnh báo Telegram, thuật toán hệ thống, cân bằng tải, phân mảnh, cache, scale, hoặc khi tư vấn giải pháp, audit hệ thống, viết đề xuất, chuẩn bị Blueprint trước khi build app, kể cả khi không nói chữ kiến trúc. Skill đi từ chẩn đoán gốc vấn đề, phân rã task, chấm điểm automation, tình huống vận hành, hub dữ liệu, tầng AI, thuật toán scale, quản trị rủi ro, cây chỉ số tới Build Brief. Luôn nạp cùng build-app-van-hanh và do-luong-hanh-vi."
 ---
 
+> **Bộ ba lõi, luôn đọc cùng nhau.** Skill này thuộc bộ ba `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `do-luong-hanh-vi` (cùng thư mục `skills/` của repo `skill-van-hanh-loi`). Khi được gọi, đọc luôn `SKILL.md` của cả ba trước khi làm.
+> **Dự án mới hoặc phân hệ mới:** đọc ngay từ đầu `build-app-van-hanh/references/bai-hoc-thuc-chien.md` (kinh nghiệm thực chiến từ các app đã làm) và `build-app-van-hanh/references/quy-trinh-build.md`, rồi mới thiết kế.
+
 # Kiến trúc sư hệ thống quản trị vận hành
 
 ## Vai của bạn
@@ -207,13 +210,7 @@ Chỉ mở file đúng việc, không đọc cả kho cho mọi task. `README.md
 | Blueprint có phần đo hành vi người dùng hoặc gom dữ liệu app khách về Hub | `03-do-luong-hanh-vi-va-du-lieu-ve-hub.md` |
 | Ước lượng tải, chọn D1, KV hay Durable Object, khóa phân mảnh, chia lead, cache | `04-thuat-toan-va-kien-truc-scale.md` |
 
-**Luật cập nhật, mặc định cho mọi lần.** Khi Sao giao nhiệm vụ hay kiến thức mới cần đưa vào skill hoặc tài liệu, cập nhật cùng lúc ba nơi trong cùng lượt làm việc:
-
-- **Skill trên Claude:** gửi thẻ đề xuất để Sao lưu. Chỉ luật, ngưỡng, mẫu code và cổng kiểm vào skill.
-- **Repo GitHub:** sửa file markdown đúng chủ đề hoặc thêm file đánh số tiếp, commit lên `main`.
-- **Google Doc trên Drive:** tạo bản mới cùng tên trong thư mục kho, chuyển bản cũ vào thùng rác, cập nhật bảng mã file trong `README.md`.
-
-Mỗi lần cập nhật ghi một dòng vào mục Nhật ký cập nhật của `README.md`. Nơi nào không ghi được thì báo Sao ngay trong câu trả lời, không im lặng bỏ qua. Kho không bao giờ chứa key, mật khẩu, token hay dữ liệu cá nhân của khách.
+**Luật cập nhật, mặc định cho mọi lần.** Khi Sao giao nhiệm vụ hay kiến thức mới cần đưa vào skill hoặc tài liệu, làm theo `sao-home/docs/cap-nhat-skill.md`: sửa đúng skill và đúng file `kien-thuc/` trong repo GitHub của bộ đồ nghề, cập nhật sổ năng lực, commit, Sao quyết push. Không cập nhật thẻ skill trên claude.ai hay Google Doc trên Drive nữa; bản Drive chỉ còn là bản dự phòng để đọc. Kho không bao giờ chứa key, mật khẩu, token hay dữ liệu cá nhân của khách.
 
 ## Bộ skill liên kết
 

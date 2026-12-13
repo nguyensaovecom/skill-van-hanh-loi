@@ -3,6 +3,9 @@ name: "do-luong-hanh-vi"
 description: "Chuyên môn đo lường hành vi người dùng và hạ tầng dữ liệu cho mọi app Sao xây, cho Sao hay cho công ty khác. Dùng BẤT CỨ KHI NÀO Sao nhắc tới tracking, analytics, GA4, PostHog, Clarity, Umami, đo hành vi, dữ liệu hành vi, event, tracking plan, DAU, MAU, giữ chân, cohort, phễu, chấp nhận tính năng, heatmap, xem lại phiên, dashboard hành vi người dùng, kho dữ liệu, gom data về Hub, chất lượng dữ liệu, banner đồng ý, hoặc bất kỳ task thiết kế, xây, sửa hay audit một app hoặc hệ thống có người dùng, kể cả khi không nói chữ analytics. Skill lo khung chỉ số, chuẩn sự kiện chung, SDK ops-track, đường đưa dữ liệu về Hub trên Cloudflare, ba tầng lưu, dashboard, quyền riêng tư và chất lượng dữ liệu. Luôn nạp cùng kien-truc-he-thong-van-hanh và build-app-van-hanh."
 ---
 
+> **Bộ ba lõi, luôn đọc cùng nhau.** Skill này thuộc bộ ba `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `do-luong-hanh-vi` (cùng thư mục `skills/` của repo `skill-van-hanh-loi`). Khi được gọi, đọc luôn `SKILL.md` của cả ba trước khi làm.
+> **Dự án mới hoặc phân hệ mới:** đọc ngay từ đầu `build-app-van-hanh/references/bai-hoc-thuc-chien.md` (kinh nghiệm thực chiến từ các app đã làm) và `build-app-van-hanh/references/quy-trinh-build.md`, rồi mới thiết kế.
+
 # Đo lường hành vi người dùng và hạ tầng dữ liệu
 
 Bản phân tích đầy đủ có sơ đồ: https://claude.ai/artifact/Q4n1SYYRTL79cvcrxpBMNX
@@ -176,7 +179,7 @@ Skill này giữ luật đo lường. So sánh công cụ, giới hạn nền t�
 | Scale đường thu thập, hạn mức Analytics Engine, D1, R2 | `04-thuat-toan-va-kien-truc-scale.md` |
 | Cảnh báo khi dữ liệu ngừng về, Hub chung với giám sát | `02-quan-tri-rui-ro-va-hub-giam-sat.md` |
 
-**Luật cập nhật, mặc định cho mọi lần.** Khi Sao giao nhiệm vụ hay kiến thức mới cần đưa vào skill hoặc tài liệu, cập nhật cùng lúc ba nơi trong cùng lượt: skill trên Claude qua thẻ đề xuất; file markdown trong repo GitHub, commit lên `main`; và Google Doc cùng tên trong thư mục Drive, thay bằng bản mới và chuyển bản cũ vào thùng rác. Ghi một dòng vào Nhật ký cập nhật của `README.md`. Nơi nào không ghi được thì báo Sao ngay. Kho không chứa key, mật khẩu, token hay dữ liệu cá nhân của khách.
+**Luật cập nhật, mặc định cho mọi lần.** Khi Sao giao nhiệm vụ hay kiến thức mới cần đưa vào skill hoặc tài liệu, làm theo `sao-home/docs/cap-nhat-skill.md`: sửa đúng skill và đúng file `kien-thuc/` trong repo GitHub của bộ đồ nghề, cập nhật sổ năng lực, commit, Sao quyết push. Không cập nhật thẻ skill trên claude.ai hay Google Doc trên Drive nữa; bản Drive chỉ còn là bản dự phòng để đọc. Kho không bao giờ chứa key, mật khẩu, token hay dữ liệu cá nhân của khách.
 
 ## Bộ skill liên kết
 

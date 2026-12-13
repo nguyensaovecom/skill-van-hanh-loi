@@ -147,7 +147,7 @@ Khi Sao đưa repo để làm giàu năng lực, không chỉ để cài, repo �
    | Mã chạy trong sản phẩm | Repo của app hoặc phân hệ, ghim phiên bản, giữ tệp giấy phép |
 
 2. **Ghi sổ** vào `docs/00-quy-trinh-nap-repo-va-so-repo.md` của repo `nguyensaovecom/sao-home`: repo, commit, ngày, kết luận, hệ, phần đã lấy, tệp kho.
-3. **Đẩy kho** lên GitHub và Google Doc cùng tên trên Drive trong cùng lượt, cập nhật chỉ mục.
+3. **Đẩy kho** lên GitHub (commit, Sao quyết push), cập nhật bảng sổ repo trong `sao-home/docs/00-quy-trinh-nap-repo-va-so-repo.md`.
 4. **Gửi thẻ skill** để Sao duyệt.
 
 Không chép nguyên văn nội dung của người khác vào skill hay kho. Giấy phép AGPL và copyleft mạnh ghi rõ ràng buộc khi đem làm dịch vụ cho khách.

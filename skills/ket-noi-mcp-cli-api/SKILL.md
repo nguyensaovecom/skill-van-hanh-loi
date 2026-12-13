@@ -103,7 +103,7 @@ Cài plugin `cli-anything-plugin` để có quy trình 7 pha. Không dùng `cli-
 
 Đọc `kien-thuc/02-ket-noi-mcp-cli-api.md` trong repo `nguyensaovecom/skill-van-hanh-loi`, nhánh `main`. Không đọc được thì tìm Google Doc "Build app 02 · Kết nối MCP, CLI, API" trong thư mục Drive "Kho kiến thức hệ thống", mã `1Q-OWl6FXosGMHnWhEWYxnbOKfMF9TW3O`. Không đọc được cả hai thì làm theo skill và báo Sao.
 
-Luật cập nhật: kiến thức mới về kết nối thì cập nhật cùng lúc skill này qua thẻ đề xuất, file trong repo GitHub, và Google Doc cùng tên trên Drive.
+Luật cập nhật: kiến thức mới về kết nối thì theo `sao-home/docs/cap-nhat-skill.md`.
 
 ## Lằn ranh
 

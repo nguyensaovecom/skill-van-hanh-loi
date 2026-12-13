@@ -3,6 +3,9 @@ name: "build-app-van-hanh"
 description: "Năng lực build app và hệ thống vận hành từ Build Brief tới chạy thật cho Sao. Dùng BẤT CỨ KHI NÀO Sao nói build app, code app, dựng web app, dashboard, giao diện, PWA, MiniCRM, tool nội bộ, setup Claude Code, setup repo, skill Matt Pocock, hệ agent, AI Gateway, nối model AI miễn phí như Gemini, Groq, Workers AI, chống quá lượt AI, Hub giám sát, cảnh báo Telegram, gắn tracking hành vi, tối ưu truy vấn, load test, scale, MCP, CLI, API, trang hướng dẫn sử dụng, tiếp tục một dự án app đang dở, sửa lỗi app trên điện thoại, phát hành hoặc cập nhật app Android, iPhone, kiểm thử UX UI, stress test bảo mật, kể cả khi không nói chữ build. Skill lo quy trình build theo lát cắt dọc có test, giao diện có cá tính, agent trên Claude, cổng AI nhiều làn, mẫu code scale trên Cloudflare, cổng kết nối, trang hướng dẫn, tracking và giám sát về một Hub. Luôn nạp cùng kien-truc-he-thong-van-hanh và do-luong-hanh-vi, và gọi kiem-tra-repo trước khi cài bất kỳ repo nào."
 ---
 
+> **Bộ ba lõi, luôn đọc cùng nhau.** Skill này thuộc bộ ba `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `do-luong-hanh-vi` (cùng thư mục `skills/` của repo `skill-van-hanh-loi`). Khi được gọi, đọc luôn `SKILL.md` của cả ba trước khi làm.
+> **Dự án mới hoặc phân hệ mới:** đọc ngay từ đầu `build-app-van-hanh/references/bai-hoc-thuc-chien.md` (kinh nghiệm thực chiến từ các app đã làm) và `build-app-van-hanh/references/quy-trinh-build.md`, rồi mới thiết kế.
+
 # Build app vận hành
 
 ## Vai của skill
@@ -280,9 +283,9 @@ Chỉ mở file đúng việc:
 | Dựng API, MCP server, CLI, MCP client, bọc phần mềm chưa có API | `02-ket-noi-mcp-cli-api.md` |
 | Viết trang hướng dẫn trong app, vẽ sơ đồ quy trình | `03-trang-huong-dan-va-so-do-quy-trinh.md` |
 | Nạp repo mới vào hệ chuyên môn, tra repo đã kiểm | `00-quy-trinh-nap-repo-va-so-repo.md` |
-| Phân hệ quản lý dự án, Rust hóa, gia sư, tài chính, chưng cất năng lực, game, studio video, tự host | `build-app/04` tới `build-app/11`, xem bảng chỉ mục trong `README.md` |
+| Phân hệ quản lý dự án, Rust hóa, gia sư, tài chính, chưng cất năng lực, game, studio video, tự host | `kien-thuc/04-…` tới `kien-thuc/11-…` trong repo `skill-phan-he`; vị trí từng file xem bảng "Vị trí file kiến thức" trong `sao-home/docs/nang-luc-skill.md` |
 
-**Luật cập nhật, mặc định cho mọi lần.** Khi Sao giao nhiệm vụ hay kiến thức mới cần đưa vào skill hoặc tài liệu, cập nhật cùng lúc ba nơi trong cùng lượt: skill trên Claude qua thẻ đề xuất; file markdown trong repo GitHub, commit lên `main`; và Google Doc cùng tên trong thư mục Drive, thay bằng bản mới và chuyển bản cũ vào thùng rác. Ghi một dòng vào Nhật ký cập nhật của `README.md`. Nơi nào không ghi được thì báo Sao ngay. Kho không chứa key, mật khẩu, token hay dữ liệu cá nhân của khách.
+**Luật cập nhật, mặc định cho mọi lần.** Khi Sao giao nhiệm vụ hay kiến thức mới cần đưa vào skill hoặc tài liệu, làm theo `sao-home/docs/cap-nhat-skill.md`: sửa đúng skill và đúng file `kien-thuc/` trong repo GitHub của bộ đồ nghề, cập nhật sổ năng lực, commit, Sao quyết push. Không cập nhật thẻ skill trên claude.ai hay Google Doc trên Drive nữa; bản Drive chỉ còn là bản dự phòng để đọc. Kho không bao giờ chứa key, mật khẩu, token hay dữ liệu cá nhân của khách.
 
 ## Bộ skill liên kết
 
