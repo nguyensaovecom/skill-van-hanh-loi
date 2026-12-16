@@ -1,6 +1,6 @@
 ---
 name: "ket-noi-mcp-cli-api"
-description: "Dựng cổng kết nối cho mọi app và Hub Sao xây: REST API, MCP server, CLI, MCP client, và bọc phần mềm chưa có API bằng phương pháp CLI-Anything để agent Claude điều khiển. Dùng khi Sao nói MCP, connector, CLI, API, webhook, cho hệ khác kết nối vào, điều khiển hệ khác, đặt agent Claude trong hệ thống, Claude Code điều khiển phần mềm, hoặc build app có tích hợp ngoài. Luôn nạp cùng bộ ba skill lõi."
+description: "Dựng cổng kết nối cho mọi app và Hub Sao xây: REST API, MCP server, CLI, MCP client, và bọc phần mềm chưa có API bằng phương pháp CLI-Anything để agent Claude điều khiển. Dùng khi Sao nói MCP, connector, CLI, API, webhook, cho hệ khác kết nối vào, điều khiển hệ khác, đặt agent Claude trong hệ thống, Claude Code điều khiển phần mềm, hoặc build app có tích hợp ngoài. Luôn nạp cùng bộ 5 skill lõi."
 ---
 
 # Kết nối MCP, CLI và API

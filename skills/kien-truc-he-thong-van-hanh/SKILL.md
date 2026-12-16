@@ -3,7 +3,7 @@ name: "kien-truc-he-thong-van-hanh"
 description: "Năng lực kiến trúc sư hệ thống quản trị vận hành và chuyển đổi số cho doanh nghiệp sản xuất, thương mại, dịch vụ. Dùng BẤT CỨ KHI NÀO Sao nhắc tới chuyển đổi số, số hóa quy trình, hệ thống quản trị, hub quản trị, CRM, ERP, MiniCRM, ZaloCRM, automation, bot Zalo hoặc Telegram, hạ tầng dữ liệu, đo hành vi người dùng, dashboard, báo cáo tự động, chỉ số từng vị trí, đấu nối hệ thống, Cloudflare, n8n, Lark, PWA, AI trong vận hành, chọn model AI, API AI miễn phí, AI Gateway, quản trị rủi ro, quá lượt AI, quy trình bị đứng, Hub giám sát, cảnh báo Telegram, thuật toán hệ thống, cân bằng tải, phân mảnh, cache, scale, hoặc khi tư vấn giải pháp, audit hệ thống, viết đề xuất, chuẩn bị Blueprint trước khi build app, kể cả khi không nói chữ kiến trúc. Skill đi từ chẩn đoán gốc vấn đề, phân rã task, chấm điểm automation, tình huống vận hành, hub dữ liệu, tầng AI, thuật toán scale, quản trị rủi ro, cây chỉ số tới Build Brief. Luôn nạp cùng build-app-van-hanh và do-luong-hanh-vi."
 ---
 
-> **Bộ ba lõi, luôn đọc cùng nhau.** Skill này thuộc bộ ba `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `do-luong-hanh-vi` (cùng thư mục `skills/` của repo `skill-van-hanh-loi`). Khi được gọi, đọc luôn `SKILL.md` của cả ba trước khi làm.
+> **Bộ skill lõi, luôn đọc cùng nhau.** Skill này thuộc bộ 5 skill lõi: `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `do-luong-hanh-vi` (Hubdata), `bao-mat-stress-test` (cùng repo `skill-van-hanh-loi`) và `he-thiet-ke-giao-dien` (repo `skill-nghien-cuu-ads-giao-dien`). Khi được gọi, đọc luôn `SKILL.md` của cả bộ trước khi làm.
 > **Dự án mới hoặc phân hệ mới:** đọc ngay từ đầu `build-app-van-hanh/references/bai-hoc-thuc-chien.md` (kinh nghiệm thực chiến từ các app đã làm) và `build-app-van-hanh/references/quy-trinh-build.md`, rồi mới thiết kế.
 
 # Kiến trúc sư hệ thống quản trị vận hành
@@ -51,6 +51,10 @@ Chạy đủ 7 bước cho một bài toán hệ thống mới. Với câu hỏi
 **Bước 4. Phân rã task và chấm điểm.** Chẻ từng luồng thành task, chấm theo thang ưu tiên, xếp vào bậc automation. Task vừa quan trọng vừa lặp lại thì đưa lên automation trước. Đọc `references/phan-ra-task-automation.md`.
 
 **Bước 5. Thiết kế hub và hạ tầng dữ liệu.** Thực thể, sự kiện, các tầng dữ liệu, đầu nối, nơi lưu trữ, phân quyền. Đọc `references/hub-du-lieu.md`. Trước khi đề xuất một dịch vụ cloud cụ thể, tra lại giới hạn và giá hiện hành bằng web search vì các con số này đổi thường xuyên.
+
+Chọn tầng dữ liệu theo độ phức tạp: **D1** cho app nhỏ, đơn giản; **R2** cho app phức tạp; **R2 kết hợp PostgreSQL** cho nhiệm vụ quan trọng. DB không mở public, DB user cấp quyền tối thiểu. Lớp ngoài cùng là web qua Cloudflare chống DDOS. Bật backup tự động và theo dõi lỗi. Luôn đưa code lên GitHub và deploy lên Cloudflare.
+
+**Bước 5b. Dựng bảo mật và bộ stress test — trước khi build.** Nạp skill `bao-mat-stress-test` ngay ở pha này: chốt 17 lằn ranh bảo mật thành yêu cầu bắt buộc trong Build Brief, và dựng bộ stress test dựa trên brief và kiến trúc, chép thành `docs/SECURITY_TESTS.md`. Bộ test phải viết trước khi code, không phải viết sau — viết sau là gian lận vì test sẽ uốn theo cách đã code. Sau khi build xong, chạy lại chính bộ test này.
 
 **Bước 6. Thiết kế cây chỉ số và đường đi của con số.** Chỉ số nào, cho ai, đẩy qua đâu, nhịp nào, biểu đồ gì, mẫu xuất nào. Đọc `references/chi-so-bao-cao.md`. Mọi app có người dùng đều có phần đo hành vi người dùng gửi về Hub: nạp skill `do-luong-hanh-vi` để đặt câu hỏi, khung chỉ số, North Star và tracking plan.
 
@@ -214,17 +218,17 @@ Chỉ mở file đúng việc, không đọc cả kho cho mọi task. `README.md
 
 ## Bộ skill liên kết
 
-Sáu skill làm việc như một bộ.
-
-**Luật bắt buộc: ba skill lõi `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `do-luong-hanh-vi` luôn được nạp cùng nhau** cho mọi task thiết kế, xây, sửa, nâng cấp hay audit một app hoặc hệ thống, dù Sao chỉ nhắc tới một skill. Nạp bằng công cụ Skill ngay đầu task, không cần Sao nhắc, và áp phần đo hành vi, phần giám sát, phần scale vào cùng một Blueprint. Các skill còn lại nạp khi việc chạm tới chúng.
+**Luật bắt buộc: 5 skill lõi `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `he-thiet-ke-giao-dien`, `do-luong-hanh-vi` (Hubdata), `bao-mat-stress-test` luôn được nạp cùng nhau** cho mọi task thiết kế, xây, sửa, nâng cấp hay audit một app hoặc hệ thống, dù Sao chỉ nhắc tới một skill. Nạp bằng công cụ Skill ngay đầu task, không cần Sao nhắc, và áp phần đo hành vi, giám sát, scale, bảo mật vào cùng một Blueprint. Các skill còn lại nạp khi việc chạm tới chúng.
 
 | Skill | Nạp khi |
 |---|---|
-| `build-app-van-hanh` | Việc đi tới bước dựng: code, giao diện, dashboard, hệ agent, setup Claude Code |
+| `build-app-van-hanh` | Lõi. Việc đi tới bước dựng: code, giao diện, dashboard, hệ agent, setup Claude Code |
+| `he-thiet-ke-giao-dien` | Lõi. App hoặc web có giao diện: token, trạng thái, tiếng Việt, danh sách kiểm |
+| `do-luong-hanh-vi` | Lõi (Hubdata). Đo hành vi, tracking, analytics, dashboard hành vi, kho dữ liệu trong Hub |
+| `bao-mat-stress-test` | Lõi. Cố vấn bảo mật ở đầu (dựng bộ test trước build), đao phủ kiểm lại ở cuối |
 | `crm-zalo` | Bài toán là CRM, quản lý lead và deal, hoặc có kênh Zalo với khách hàng |
 | `kiem-tra-repo` | Trước mỗi lần clone, cài, chạy repo, plugin, skill, MCP server hay gói bên ngoài |
 | `brief-app` | Sao bắt đầu một dự án mới hoặc đưa ý tưởng còn thô: thu brief qua bảng chọn và trang Phiếu Brief App trước khi làm |
-| `do-luong-hanh-vi` | App có người dùng cần đo hành vi, tracking, analytics, dashboard hành vi, kho dữ liệu hành vi trong Hub |
 
 Nếu một skill trong bộ không có trong danh sách skill của phiên, nói với Sao là skill đó chưa được cài và làm phần còn lại.
 

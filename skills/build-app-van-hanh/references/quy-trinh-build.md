@@ -90,9 +90,9 @@ Không gộp nhiều lát vào một lần thay đổi. Lát nào xong thì ch�
 | Test luồng | Các kịch bản nghiệm thu chính, chạy trên trình duyệt | Cho luồng tạo tiền |
 | Kiểm tay | Giao diện, cảm giác dùng trên điện thoại thật | Trước mỗi lần giao |
 | Kiểm UX, UI | Ma trận thiết bị, cử chỉ, thời gian phản hồi, trạng thái lỗi, cập nhật | Theo `kiem-thu-ux-ui.md`, trước mỗi lần giao |
-| Bảo mật, chịu tải | Quyền truy cập chéo, chèn mã, giới hạn tần suất, header, bí mật | Theo `stress-test-bao-mat.md`, trước khi mở cho người ngoài và mỗi đợt lớn |
+| Bảo mật, chịu tải | Quyền truy cập chéo, chèn mã, giới hạn tần suất, header, bí mật | Theo skill `bao-mat-stress-test` (`references/stress-test-bao-mat.md`), trước khi mở cho người ngoài và mỗi đợt lớn |
 
-Repo nào cũng có `docs/TEST_PLAN.md` (chép từ `kiem-thu-ux-ui.md`) và `docs/SECURITY_TESTS.md` (chép từ `stress-test-bao-mat.md`), cập nhật theo dự án.
+Repo nào cũng có `docs/TEST_PLAN.md` (chép từ `kiem-thu-ux-ui.md`) và `docs/SECURITY_TESTS.md` (chép từ `bao-mat-stress-test/references/stress-test-bao-mat.md`), cập nhật theo dự án.
 
 Dữ liệu test lấy từ bản đồ tình huống của Build Brief, gồm ngoại lệ và đi lùi. Lưu lại các webhook thật đã nhận, đã che thông tin cá nhân, làm bộ dữ liệu mẫu.
 

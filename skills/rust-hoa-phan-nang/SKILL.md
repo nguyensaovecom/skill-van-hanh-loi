@@ -1,6 +1,6 @@
 ---
 name: "rust-hoa-phan-nang"
-description: "Đánh giá một hệ thống Sao đang xây có nặng tới mức cần Rust hóa không, khuyên Sao kèm số đo, và khi Sao đồng ý thì chuyển phần nặng của đúng app đó sang Rust bằng rust-anything, kiểm khớp bản cũ, đo và làm báo cáo so sánh cho khách. Dùng khi Sao nói app chậm, hệ thống nặng, tối ưu hiệu năng, Rust, rust-anything, so sánh bản cũ bản mới. Luôn nạp cùng bộ ba skill lõi."
+description: "Đánh giá một hệ thống Sao đang xây có nặng tới mức cần Rust hóa không, khuyên Sao kèm số đo, và khi Sao đồng ý thì chuyển phần nặng của đúng app đó sang Rust bằng rust-anything, kiểm khớp bản cũ, đo và làm báo cáo so sánh cho khách. Dùng khi Sao nói app chậm, hệ thống nặng, tối ưu hiệu năng, Rust, rust-anything, so sánh bản cũ bản mới. Luôn nạp cùng bộ 5 skill lõi."
 ---
 
 # Rust hóa phần nặng

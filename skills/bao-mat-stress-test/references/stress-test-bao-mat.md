@@ -3,6 +3,8 @@
 Bộ bài tự kiểm cho mọi app build theo stack mặc định (Workers, D1, R2, Durable Objects, PWA, có thể có vỏ Android).
 Mỗi dự án chép thành `docs/SECURITY_TESTS.md`, điền đường dẫn API thật, đánh dấu cột **Tự động** (đã có trong kịch bản nghiệm thu) hay **Tay**, và giữ mục "Còn hở" ở cuối file. Ví dụ đầy đủ: `docs/SECURITY_TESTS.md` của dự án Love Language.
 
+> **Viết trước khi build.** Bộ test này dựng ở pha kiến trúc, dựa trên brief và kiến trúc, TRƯỚC khi viết dòng code đầu tiên. Build để vượt qua nó, rồi chạy lại chính nó. Viết test sau khi code xong là gian lận: test sẽ uốn theo cách đã code và bỏ qua đúng những lỗ đã tạo.
+
 Quy ước: thử trên local trước; cần 3 tài khoản thử (A và B cùng nhóm, C ở ngoài); không chạy bài tải nặng vào môi trường thật giờ cao điểm; không dùng dữ liệu khách thật.
 
 ## Mục lục
@@ -48,6 +50,9 @@ Dùng tài khoản C gọi vào dữ liệu của A và B, với **mọi** đư�
 
 ## 4. Tải tệp
 
+- Giới hạn loại file theo allowlist; kiểm cả phần mở rộng lẫn magic bytes, không tin `content-type` client khai.
+- Ảnh và video: **nén và lưu dạng webp** (ảnh), nén và **giới hạn 20MB** mỗi video.
+- Video quá 20MB: không up trực tiếp — nhận **link Facebook / YouTube / TikTok**, nhúng tự play và tắt phụ đề.
 - Sai loại (`text/html`, SVG có script đổi đuôi), quá lớn, `content-length` khai gian.
 - Đường dẫn `../`, `%2e%2e`, khóa của nhóm khác.
 - Phục vụ lại tệp với đúng `content-type` và `nosniff`.
