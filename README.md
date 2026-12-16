@@ -15,3 +15,4 @@ Repo công cụ trong bộ đồ nghề của Sao. Điểm vào là `sao-home/AG
 - kiem-tra-repo
 - kien-truc-he-thong-van-hanh
 - rust-hoa-phan-nang
+- bao-mat-stress-test

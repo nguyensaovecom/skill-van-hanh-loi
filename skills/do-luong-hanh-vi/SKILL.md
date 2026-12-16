@@ -3,7 +3,7 @@ name: "do-luong-hanh-vi"
 description: "Chuyên môn đo lường hành vi người dùng và hạ tầng dữ liệu cho mọi app Sao xây, cho Sao hay cho công ty khác. Dùng BẤT CỨ KHI NÀO Sao nhắc tới tracking, analytics, GA4, PostHog, Clarity, Umami, đo hành vi, dữ liệu hành vi, event, tracking plan, DAU, MAU, giữ chân, cohort, phễu, chấp nhận tính năng, heatmap, xem lại phiên, dashboard hành vi người dùng, kho dữ liệu, gom data về Hub, chất lượng dữ liệu, banner đồng ý, hoặc bất kỳ task thiết kế, xây, sửa hay audit một app hoặc hệ thống có người dùng, kể cả khi không nói chữ analytics. Skill lo khung chỉ số, chuẩn sự kiện chung, SDK ops-track, đường đưa dữ liệu về Hub trên Cloudflare, ba tầng lưu, dashboard, quyền riêng tư và chất lượng dữ liệu. Luôn nạp cùng kien-truc-he-thong-van-hanh và build-app-van-hanh."
 ---
 
-> **Bộ ba lõi, luôn đọc cùng nhau.** Skill này thuộc bộ ba `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `do-luong-hanh-vi` (cùng thư mục `skills/` của repo `skill-van-hanh-loi`). Khi được gọi, đọc luôn `SKILL.md` của cả ba trước khi làm.
+> **Bộ skill lõi, luôn đọc cùng nhau.** Skill này thuộc bộ 5 skill lõi: `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `do-luong-hanh-vi` (Hubdata), `bao-mat-stress-test` (cùng repo `skill-van-hanh-loi`) và `he-thiet-ke-giao-dien` (repo `skill-nghien-cuu-ads-giao-dien`). Khi được gọi, đọc luôn `SKILL.md` của cả bộ trước khi làm.
 > **Dự án mới hoặc phân hệ mới:** đọc ngay từ đầu `build-app-van-hanh/references/bai-hoc-thuc-chien.md` (kinh nghiệm thực chiến từ các app đã làm) và `build-app-van-hanh/references/quy-trinh-build.md`, rồi mới thiết kế.
 
 # Đo lường hành vi người dùng và hạ tầng dữ liệu
@@ -183,7 +183,7 @@ Skill này giữ luật đo lường. So sánh công cụ, giới hạn nền t�
 
 ## Bộ skill liên kết
 
-**Luật bắt buộc: ba skill lõi `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `do-luong-hanh-vi` luôn được nạp cùng nhau** cho mọi task thiết kế, xây, sửa, nâng cấp hay audit một app hoặc hệ thống, dù Sao chỉ nhắc tới một skill. Khi skill này được gọi trong một task như vậy, nạp hai skill còn lại ngay đầu task.
+**Luật bắt buộc: 5 skill lõi `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `he-thiet-ke-giao-dien`, `do-luong-hanh-vi` (Hubdata), `bao-mat-stress-test` luôn được nạp cùng nhau** cho mọi task thiết kế, xây, sửa, nâng cấp hay audit một app hoặc hệ thống, dù Sao chỉ nhắc tới một skill. Khi skill này được gọi trong một task như vậy, nạp cả bộ ngay đầu task.
 
 | Skill | Nạp khi |
 |---|---|

@@ -3,7 +3,7 @@ name: "build-app-van-hanh"
 description: "Năng lực build app và hệ thống vận hành từ Build Brief tới chạy thật cho Sao. Dùng BẤT CỨ KHI NÀO Sao nói build app, code app, dựng web app, dashboard, giao diện, PWA, MiniCRM, tool nội bộ, setup Claude Code, setup repo, skill Matt Pocock, hệ agent, AI Gateway, nối model AI miễn phí như Gemini, Groq, Workers AI, chống quá lượt AI, Hub giám sát, cảnh báo Telegram, gắn tracking hành vi, tối ưu truy vấn, load test, scale, MCP, CLI, API, trang hướng dẫn sử dụng, tiếp tục một dự án app đang dở, sửa lỗi app trên điện thoại, phát hành hoặc cập nhật app Android, iPhone, kiểm thử UX UI, stress test bảo mật, kể cả khi không nói chữ build. Skill lo quy trình build theo lát cắt dọc có test, giao diện có cá tính, agent trên Claude, cổng AI nhiều làn, mẫu code scale trên Cloudflare, cổng kết nối, trang hướng dẫn, tracking và giám sát về một Hub. Luôn nạp cùng kien-truc-he-thong-van-hanh và do-luong-hanh-vi, và gọi kiem-tra-repo trước khi cài bất kỳ repo nào."
 ---
 
-> **Bộ ba lõi, luôn đọc cùng nhau.** Skill này thuộc bộ ba `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `do-luong-hanh-vi` (cùng thư mục `skills/` của repo `skill-van-hanh-loi`). Khi được gọi, đọc luôn `SKILL.md` của cả ba trước khi làm.
+> **Bộ skill lõi, luôn đọc cùng nhau.** Skill này thuộc bộ 5 skill lõi: `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `do-luong-hanh-vi` (Hubdata), `bao-mat-stress-test` (cùng repo `skill-van-hanh-loi`) và `he-thiet-ke-giao-dien` (repo `skill-nghien-cuu-ads-giao-dien`). Khi được gọi, đọc luôn `SKILL.md` của cả bộ trước khi làm.
 > **Dự án mới hoặc phân hệ mới:** đọc ngay từ đầu `build-app-van-hanh/references/bai-hoc-thuc-chien.md` (kinh nghiệm thực chiến từ các app đã làm) và `build-app-van-hanh/references/quy-trinh-build.md`, rồi mới thiết kế.
 
 # Build app vận hành
@@ -33,6 +33,8 @@ Không có Build Brief thì không code. Nếu Sao muốn build ngay một thứ
 14. **Báo xong chỉ sau vòng kiểm sáu pha:** build, kiểm kiểu, lint, test kèm độ phủ, quét bảo mật, đọc lại diff. Báo riêng phần kiểm ở môi trường thật: đã kiểm, chưa kiểm, hay thiếu quyền gì.
 15. **Sửa nguyên lý, không sửa ví dụ.** Lỗi do chỉ dẫn hay luồng AI sinh ra thì sửa phần chỉ dẫn gốc rồi chạy lại cả bộ ví dụ chuẩn, không vá riêng một ca.
 16. **Xây lại song song.** Dựng lại một phân hệ thì làm trong git worktree, chạy cùng bộ kiểm cho bản cũ và bản mới, bản mới thắng mới gộp. Việc lớn bắt đầu bằng chế độ lên kế hoạch.
+17. **Bảo mật từ dòng đầu, không vá cuối.** Lập trình hướng đối tượng, versioning cho API và schema. Secret và ID nhạy cảm không bao giờ xuống frontend; env không đẩy lên hệ thống; mật khẩu hash Argon2id hoặc bcrypt; validate lại ở server; query parameterized. Nạp `bao-mat-stress-test` ngay đầu để chốt 17 lằn ranh và dựng bộ stress test **trước khi code**, rồi chạy lại chính nó sau build.
+18. **Luôn lên GitHub và deploy Cloudflare.** Mỗi app đưa code lên GitHub và deploy lên Cloudflare; web qua Cloudflare làm lớp chống DDOS ngoài cùng; bật backup tự động và theo dõi lỗi. Chọn tầng dữ liệu theo độ phức tạp: D1 cho app nhỏ, R2 cho app phức tạp, R2 kết hợp PostgreSQL cho nhiệm vụ quan trọng.
 
 Trước khi bắt đầu dự án mới và trước mỗi lần phát hành, đọc `references/bai-hoc-thuc-chien.md`: các lỗi đã gặp thật, gốc lỗi, và luật để không gặp lại. Bài học gặp ở hai dự án trở lên thì nâng thành luật trong skill và ghi chi tiết vào kho kiến thức.
 
@@ -69,7 +71,7 @@ Chi tiết từng bước ở `references/quy-trinh-build.md`. Tóm tắt:
 4. **Build từng lát.** Mô hình dữ liệu và test luật, API, giao diện, log sự kiện, kiểm tra, ghi thay đổi.
 5. **Giao diện và dashboard.** Theo `references/giao-dien.md` và `references/dashboard-charts.md`.
 6. **Nối automation và agent.** Theo `references/he-agent.md`, và file n8n, Lark của skill kiến trúc.
-7. **Nghiệm thu theo kịch bản.** Chạy từng kịch bản trong Build Brief, gồm ngoại lệ và đi lùi. Kiểm UX và UI theo `references/kiem-thu-ux-ui.md`, bảo mật theo `references/stress-test-bao-mat.md`.
+7. **Nghiệm thu theo kịch bản.** Chạy từng kịch bản trong Build Brief, gồm ngoại lệ và đi lùi. Kiểm UX và UI theo `references/kiem-thu-ux-ui.md`, bảo mật và chịu tải theo skill `bao-mat-stress-test`.
 8. **Qua cổng phát hành.** Xem mục Cổng phát hành bên dưới.
 9. **Triển khai và bàn giao.** Chạy song song, tài liệu vận hành một trang, giám sát.
 
@@ -91,7 +93,7 @@ Sau mỗi phiên làm việc: cập nhật tệp bàn giao, nhật ký thay đ�
 | Cần một năng lực repo ngoài đã làm sẵn, chọn plugin cho dự án, xem repo nào đã kiểm | `references/kho-repo.md` |
 | Bắt đầu dự án mới, trước mỗi lần phát hành, khi gặp lỗi lạ trên điện thoại, app Android bọc web, cập nhật app, iPhone | `references/bai-hoc-thuc-chien.md` |
 | Lập và chạy kế hoạch kiểm thử UX, UI, ma trận thiết bị, biên bản kiểm trên máy thật | `references/kiem-thu-ux-ui.md` |
-| Stress test, kiểm bảo mật, cổng bảo mật trước khi mở cho người ngoài | `references/stress-test-bao-mat.md` |
+| Stress test, kiểm bảo mật, cổng bảo mật trước khi mở cho người ngoài | nạp skill `bao-mat-stress-test`, đọc `bao-mat-stress-test/references/stress-test-bao-mat.md` |
 
 ## Dựng AI Gateway
 
@@ -242,7 +244,8 @@ Không giao bản nào cho người dùng thật khi còn một dòng chưa qua:
 | Luồng | Kịch bản nghiệm thu chạy hết trên local |
 | Cập nhật | Bản mới tới được máy đang chạy **bản cũ nhất**: web tự làm mới, APK cài đè được |
 | Máy thật | Biên bản kiểm trên ít nhất một Android và một iPhone (`kiem-thu-ux-ui.md` mục 11) |
-| Bảo mật | Cổng bảo mật ở `stress-test-bao-mat.md` mục 12 |
+| Bảo mật | Nạp skill `bao-mat-stress-test`; qua 17 lằn ranh và cổng bảo mật (`bao-mat-stress-test/references/stress-test-bao-mat.md` mục 12). Bộ test đã viết từ pha kiến trúc, nay chạy lại chính nó — không viết test mới theo cách đã code. Không secret/ID trên frontend; env không lên hệ thống; mật khẩu hash Argon2id/bcrypt; rate limit login; session hết hạn; xóa debug log; không show stack; validate ở server; query parameterized; IDOR và leo quyền đã thử; HTTPS redirect, security header, cookie HttpOnly+Secure+SameSite, CORS không `*`; upload giới hạn loại, ảnh/video nén webp, video ≤20MB hoặc link FB/YT/TikTok |
+| Hạ tầng | DB không public, DB user quyền tối thiểu; web qua Cloudflare chống DDOS; backup tự động và theo dõi lỗi đã bật; code đã lên GitHub và deploy lên Cloudflare; tầng dữ liệu đúng loại app (D1 nhỏ / R2 phức tạp / R2+PostgreSQL quan trọng) |
 | Lỗi có lý do | Mọi nhánh thất bại mới ghi sự kiện kèm lý do |
 | AI | Mỗi task AI đạt tiêu chí trên bộ ví dụ kiểm, có công tắc tắt khẩn, có trần chi phí ngày, dữ liệu cá nhân không ra làn có quyền train |
 | Chống quá tải | Các test bắt buộc ở mục Chống quá tải và giám sát đều xanh |
@@ -289,13 +292,14 @@ Chỉ mở file đúng việc:
 
 ## Bộ skill liên kết
 
-Sáu skill làm việc như một bộ.
-
-**Luật bắt buộc: ba skill lõi `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `do-luong-hanh-vi` luôn được nạp cùng nhau** cho mọi task thiết kế, xây, sửa, nâng cấp hay audit một app hoặc hệ thống, dù Sao chỉ nhắc tới một skill. Nạp bằng công cụ Skill ngay đầu task, không cần Sao nhắc. Các skill còn lại nạp khi việc chạm tới chúng.
+**Luật bắt buộc: 5 skill lõi `kien-truc-he-thong-van-hanh`, `build-app-van-hanh`, `he-thiet-ke-giao-dien`, `do-luong-hanh-vi` (Hubdata), `bao-mat-stress-test` luôn được nạp cùng nhau** cho mọi task thiết kế, xây, sửa, nâng cấp hay audit một app hoặc hệ thống, dù Sao chỉ nhắc tới một skill. Nạp bằng công cụ Skill ngay đầu task, không cần Sao nhắc. Các skill còn lại nạp khi việc chạm tới chúng.
 
 | Skill | Nạp khi |
 |---|---|
-| `kien-truc-he-thong-van-hanh` | Luôn nạp cùng skill này khi bắt đầu hoặc đổi phạm vi một dự án. Chứa Build Brief, hub dữ liệu, chỉ số, n8n, Lark, PWA |
+| `kien-truc-he-thong-van-hanh` | Lõi. Chứa Build Brief, hub dữ liệu, chỉ số, n8n, Lark, PWA |
+| `he-thiet-ke-giao-dien` | Lõi. Token, trạng thái, tiếng Việt, danh sách kiểm giao diện |
+| `do-luong-hanh-vi` | Lõi (Hubdata). Tracking, SDK ops-track, dashboard hành vi, đưa data về Hub |
+| `bao-mat-stress-test` | Lõi. Cố vấn bảo mật ở đầu, đao phủ kiểm lại ở cuối, stress test |
 | `crm-zalo` | Dự án là CRM hoặc có kênh Zalo với khách hàng |
 | `kiem-tra-repo` | Trước mỗi lần clone, cài, chạy mã bên ngoài |
 | `brief-app` | Sao bắt đầu một dự án mới hoặc đưa ý tưởng còn thô: thu brief qua bảng chọn và trang Phiếu Brief App trước khi làm |
@@ -306,7 +310,7 @@ Sáu skill làm việc như một bộ.
 | `he-thiet-ke-giao-dien` | Mọi màn hình, landing page, mockup: token chữ, khoảng cách, màu hai lớp, trạng thái, Astryx cho app React, ThreeUI cho hero, kiểm tiếng Việt |
 | `he-nghien-cuu` | Cần nghiên cứu thị trường, đối thủ, tín hiệu người dùng trước khi chốt tính năng |
 
-**Các skill phân hệ của hệ chuyên môn Build app.** Nạp thêm đúng phân hệ khi app có phần đó, cùng bộ ba skill lõi:
+**Các skill phân hệ của hệ chuyên môn Build app.** Nạp thêm đúng phân hệ khi app có phần đó, cùng bộ 5 skill lõi:
 
 | Skill | Nạp khi app có |
 |---|---|
